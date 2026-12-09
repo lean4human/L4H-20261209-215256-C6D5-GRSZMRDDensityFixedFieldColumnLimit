@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215256-C6D5-GRSZMRDDensityFixedFieldColumnLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $m\\ge n$, put $k=m(n-d+1)$. Among the $k$-dimensional $K$-linear subspaces of $K^{n\\times m}$, let $\\delta_q^{\\mathrm{rk}}(n\\times m,k,d)$ be the proportion of subspaces $C$ for which every nonzero matrix in $C$ has rank at least $d$. At this dimension, these are the maximum rank distance (MRD) codes of minimum distance $d$.\n\nCompute the limit by proving the following formula for every such fixed field and pair of parameters.\n\n$$\n\\lim_{m\\to\\infty}\\delta_q^{\\mathrm{rk}}\\bigl(n\\times m,m(n-d+1),d\\bigr)\n=\\left(\\prod_{j=1}^{\\infty}(1-q^{-j})\\right)^{\\genfrac{[}{]}{0pt}{}{n}{d-1}_q}.\n$$\n\nHere $\\genfrac{[}{]}{0pt}{}{n}{d-1}_q=\\prod_{h=0}^{d-2}\\frac{q^n-q^h}{q^{d-1}-q^h}$ is the Gaussian binomial coefficient, which counts the $(d-1)$-dimensional subspaces of $K^n$.",
+          "title": "Fixed-field column limit for maximum rank distance code density (Gruica–Ravagnani–Sheekey–Zullo, Problem A)",
+          "value": "The formula gives the limiting proportion of MRD codes as the column count grows with the field, row count and distance fixed. The limit is a positive Euler product raised to the Gaussian number of subspaces."
+        },
+        "zh": {
+          "statement": "对每个 $m\\ge n$，令 $k=m(n-d+1)$。在 $K^{n\\times m}$ 的所有 $k$ 维 $K$ 线性子空间中，以 $\\delta_q^{\\mathrm{rk}}(n\\times m,k,d)$ 表示满足每个非零矩阵的秩都至少为 $d$ 的子空间 $C$ 所占的比例。在这个维数下，这些子空间恰为最小距离为 $d$ 的最大秩距离（MRD）码。\n\n对每个这样的固定有限域与参数组，证明下式给出密度的极限。\n\n$$\n\\lim_{m\\to\\infty}\\delta_q^{\\mathrm{rk}}\\bigl(n\\times m,m(n-d+1),d\\bigr)\n=\\left(\\prod_{j=1}^{\\infty}(1-q^{-j})\\right)^{\\genfrac{[}{]}{0pt}{}{n}{d-1}_q}.\n$$\n\n其中 $\\genfrac{[}{]}{0pt}{}{n}{d-1}_q=\\prod_{h=0}^{d-2}\\frac{q^n-q^h}{q^{d-1}-q^h}$ 是高斯二项式系数，等于 $K^n$ 中 $(d-1)$ 维线性子空间的个数。",
+          "title": "Gruica、Ravagnani、Sheekey 与 Zullo 的问题 A（固定有限域上最大秩距离码密度的列数极限）",
+          "value": "该公式给出有限域、行数与距离固定时，最大秩距离码所占比例随列数增长的极限。极限是正的欧拉乘积，其幂指数为高斯二项式系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anina Gruica",
+          "Alberto Ravagnani",
+          "John Sheekey",
+          "Ferdinando Zullo"
+        ],
+        "locator": "§1.1, p. 4, Problem A, the clause for m → ∞ and the following paragraph beginning “In the past few years, Problem A was mainly studied”. Published as Problem 2.6, p. 1082.",
+        "path": "README.md",
+        "prior_credit": "The four authors formulate the fixed-field column-limit problem in the 2022 preprint. Theorem 1.7 credits Antrobus and Gluesing-Luerssen with the n = d = 2 case. TrureTuring contributors prove the general fixed-field formula in D5.S3.Combinatorics.SubspaceCodes.MRDDensityColumnLimit.result, specialized here to the range of Notation 1.1.",
+        "revision": "880d3a832fde02b64031d7edd30b32e52e7d65d1",
+        "sha256": "e111cad490288d9f2c635b05f8da00616d48c08daebaf92e40398cb591f3cdef"
+      },
+      "state": "preparing",
+      "target_digest": "a7186852d46ac6df01c1c3f4abd2e3141eae28b350877151332a021631f73f50"
+    }
+  }
 }
