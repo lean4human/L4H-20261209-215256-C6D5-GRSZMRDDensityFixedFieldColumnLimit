@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Distances 2 and n and row count 2 are included. The finite column prefix before m = n has no effect on convergence.",
+      "clause": "fixed-field-parameters",
+      "conclusion": "For every admissible fixed K,n,d the limit concerns the natural column index with a single fixed target value.",
+      "definitions": "The field size is Fintype.card K. Any finite field has prime-power order, and the subspace ratios are invariant under a field isomorphism.",
+      "dependencies": "Mathlib Field and Fintype supply finite-field structure and cardinality. The standard atTop filter gives the natural column tail.",
+      "hypotheses": "Notation 1.1 requires m ≥ n ≥ 2 and 2 ≤ d ≤ n. The three bounds on n and d occur in the proposition and m ≥ n holds eventually.",
+      "nonvacuity": "The field of two elements with n = d = 2 satisfies every displayed hypothesis, and there are arbitrarily large eligible columns.",
+      "quantifiers": "The universal binders fix one finite field K and one pair n,d before quantifying the column sequence through atTop.",
+      "scope_and_credit": "Gruica, Ravagnani, Sheekey and Zullo specify the parameter range in Notation 1.1 and identify the fixed-parameter question after Problem A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero matrices are omitted from the minimum. At d = n, the admissible nonzero matrices have full row rank on the source tail.",
+      "clause": "rank-metric-code",
+      "conclusion": "Matrix.rank M ≥ d for every eligible M is equivalent to the minimum nonzero rank of the positive-dimensional code being at least d.",
+      "definitions": "Matrix (Fin n) (Fin m) K gives n rows and m columns over K, and a Submodule over K is precisely a K-linear matrix subspace.",
+      "dependencies": "Mathlib supplies matrices indexed by finite types, matrix rank over a field, and the submodule and finrank operations.",
+      "hypotheses": "Membership M ∈ C and nonzeroness M ≠ 0 guard the rank test. The fixed d is the lower bound for all such matrices.",
+      "nonvacuity": "The finite-dimensional K-linear subspaces of dimension k ≥ 1 have a nonzero element, so taking the minimum of its finite nonzero ranks is meaningful.",
+      "quantifiers": "For each given code C, every ambient matrix belonging to C and distinct from zero must satisfy the bound.",
+      "scope_and_credit": "Definition 1.2 of the source supplies the minimum rank condition over the base field. The same condition is used for good codes in Notation 1.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d = n the dimension is m. When d = 2 the dimension is m(n−1). Both are strictly between zero and mn on the source tail.",
+      "clause": "mrd-dimension",
+      "conclusion": "At this dimension, a code of minimum distance at least d must have minimum distance exactly d by Theorem 1.3, so it is MRD by Definition 1.4.",
+      "definitions": "The target’s mrdDimension is the natural-valued dimension m(n−d+1) appearing in the Singleton-like bound.",
+      "dependencies": "The Lean dimension expression uses ordinary natural arithmetic. Its interpretation as the MRD dimension uses the source’s Singleton-like bound.",
+      "hypotheses": "With d ≤ n, natural subtraction agrees with the formula on integers. The source tail also supplies the orientation m ≥ n.",
+      "nonvacuity": "The ambient matrix space has dimension mn and the prescribed dimension is at most mn, so subspaces of that dimension exist.",
+      "quantifiers": "For each natural column count m on the source tail, the dimension is fixed by m, n and d with n and d held fixed.",
+      "scope_and_credit": "Theorem 1.3 and Definition 1.4 credit the Singleton-like bound to Delsarte and use equality to define the maximum rank distance property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary m = n still has an ambient space of dimension mn and a valid denominator. Both d = 2 and d = n retain that property.",
+      "clause": "density",
+      "conclusion": "Dividing the real-cast good count by the real-cast total count equals the numerator of Notation 1.5 divided by its Gaussian Grassmannian count.",
+      "definitions": "GRSZMRD.goodCodes and GRSZMRD.allCodes use subtypes of the same submodule type. Their Nat.card values count subspaces with multiplicity one.",
+      "dependencies": "Mathlib Nat.card and Module.finrank implement the two finite counts. Mathlib real division represents their proportion.",
+      "hypotheses": "On the MRD tail, q is finite and 1 ≤ k ≤ mn−1. Consequently, the ambient Grassmannian is both finite and nonempty.",
+      "nonvacuity": "Coordinate subspaces of the matrix space show that the denominator is positive for every source parameter choice.",
+      "quantifiers": "For a given K,n,m,k,d, the counts range over all k-dimensional K-linear subspaces and the subclass satisfying the rank bound.",
+      "scope_and_credit": "Notation 1.5 and its continuation on page 4 give the original density, and the displayed MRD specialization sets k = m(n−d+1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 there is one factor at h = 0, and at d = n the product still has strictly positive denominators.",
+      "clause": "gaussian-coefficient",
+      "conclusion": "Equation (1.1) identifies the resulting coefficient with the number of (d−1)-dimensional subspaces of K^n.",
+      "definitions": "The Lean factors implement (q^n−q^h)/(q^(d−1)−q^h) with a = n and b = d−1 in the real Gaussian product.",
+      "dependencies": "Mathlib supplies Finset.range, finite products and natural powers in the reals. The finite product formula is equation (1.1).",
+      "hypotheses": "The field is finite with q ≥ 2 and 1 ≤ d−1 < n, so every h in Finset.range (d−1) is below the lower Gaussian index.",
+      "nonvacuity": "The subspaces being counted exist because d−1 ≤ n. Each denominator q^(d−1)−q^h is positive for h in the specified range.",
+      "quantifiers": "For fixed K,n,d the finite product uses h = 0, …, d−2 to form one exponent, whose value stays fixed as m grows.",
+      "scope_and_credit": "The original paper supplies the Gaussian coefficient and its counting interpretation. The fixed TrureTuring statement uses the identical coefficient as exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first factor is 1−q^(−1). Starting at the index zero in the paper formula would give a zero factor, which j+1 avoids.",
+      "clause": "euler-product",
+      "conclusion": "The product is the value of the Euler function at 1/q in Notation 1.10 and is the base of the asserted density limit.",
+      "definitions": "The factor 1−q^(−j) at positive j equals one minus the j-th power of the reciprocal of q.",
+      "dependencies": "Mathlib supplies infinite products over the reals and reciprocal powers. The paper identifies the Euler product value as 1/π(q).",
+      "hypotheses": "Every finite field has q ≥ 2, so the reciprocal lies in (0,1) and the sum of reciprocal powers is geometric and convergent.",
+      "nonvacuity": "All factors are strictly positive and their deviations from one are summable, so the convergent product has a positive value.",
+      "quantifiers": "For a fixed finite-field size q, the product ranges over positive integer indices, implemented by j+1 for j ranging over ℕ.",
+      "scope_and_credit": "Notation 1.10 defines the Euler function, and the TrureTuring theorem gives its role as the base in the general fixed-field limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper’s n = d = 2 case has Gaussian exponent q+1 and agrees with Theorem 1.7. At d = n, the exponent counts hyperplanes of K^n.",
+      "clause": "column-limit",
+      "conclusion": "The real density converges to the Euler function at 1/q raised to the number of (d−1)-dimensional subspaces of K^n. Lean expresses the same equality of the limit to the explicit value using Tendsto and a neighborhood filter.",
+      "definitions": "Tendsto atTop expresses convergence of the real MRD density to the neighborhood filter of the stated Euler product raised to the Gaussian coefficient.",
+      "dependencies": "The fixed result in MRDDensityColumnLimit gives the conditional formula. The source’s d ≥ 2 selects the Euler-product branch on the same definitions.",
+      "hypotheses": "The fixed parameters satisfy Notation 1.1, and the density sequence agrees on the source tail m ≥ n with the original paper’s formula.",
+      "nonvacuity": "The original tail is cofinal and its code space is nonempty at every allowed column count, so the demanded convergence is substantive.",
+      "quantifiers": "The proposition universally quantifies K,n,d before taking the limit only as the natural column count m tends to infinity.",
+      "scope_and_credit": "Problem A credits the four paper authors for the fixed-field question, Theorem 1.7 records the earlier special case, and TrureTuring supplies the general proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6ee95852fe9dd786052e1d5e9ed462f9d3ae97f839bd795cae81329db21f9a8",
+  "repository": "lean4human/L4H-20261209-215256-C6D5-GRSZMRDDensityFixedFieldColumnLimit",
+  "reviewer_operation": "site-review-0ZfCZmScGRbw1g-2MX1TJj8n51a4y1d2Hu9Rdl20wDw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README fixes the field and the row and distance parameters, defines the qualifying subspaces and their normalization, sets the MRD dimension, and states the real column limit with an explicit Euler product and Gaussian exponent. Each obligation appears in the exact frozen excerpts and in the corresponding Lean fragments. Notation 1.1, Definitions 1.2 and 1.4, Theorem 1.3, equation (1.1), Notations 1.5 and 1.10, and the paragraph after Problem A supply their source coordinates. The formula answers that paragraph’s fixed-parameter subquestion. Theorem 1.7 records the prior case n = d = 2. The pinned TrureTuring result provides the general value on the source range.",
+  "source_digest": "e111cad490288d9f2c635b05f8da00616d48c08daebaf92e40398cb591f3cdef",
+  "target_id": "proposition"
+}
