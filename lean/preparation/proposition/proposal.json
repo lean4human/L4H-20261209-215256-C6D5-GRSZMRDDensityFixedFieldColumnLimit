@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be a finite field with $q=|K|$. Fix integers $n$ and $d$ with $n\\ge 2$ and $2\\le d\\le n$. Let the integer $m\\ge n$ tend to infinity.",
+      "id": "fixed-field-parameters",
+      "lean_fragment": "∀ (K : Type*) [Field K] [Fintype K] (n d : ℕ),\n    2 ≤ n → 2 ≤ d → d ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$K$-linear subspaces of $K^{n\\times m}$, let $\\delta_q^{\\mathrm{rk}}(n\\times m,k,d)$ be the proportion of subspaces $C$ for which every nonzero matrix in $C$ has rank at least $d$.",
+      "id": "rank-metric-code",
+      "lean_fragment": "    (n m d : ℕ) (C : Submodule K (Matrix (Fin n) (Fin m) K)) : Prop :=\n  ∀ M : Matrix (Fin n) (Fin m) K, M ∈ C → M ≠ 0 → Matrix.rank M ≥ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $m\\ge n$, put $k=m(n-d+1)$.",
+      "id": "mrd-dimension",
+      "lean_fragment": "def GRSZMRD.mrdDimension (n m d : ℕ) : ℕ :=\n  m * (n - d + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $m\\ge n$, put $k=m(n-d+1)$. Among the $k$-dimensional $K$-linear subspaces of $K^{n\\times m}$, let $\\delta_q^{\\mathrm{rk}}(n\\times m,k,d)$ be the proportion of subspaces $C$ for which every nonzero matrix in $C$ has rank at least $d$. At this dimension, these are the maximum rank distance (MRD) codes of minimum distance $d$.",
+      "id": "density",
+      "lean_fragment": "  (Nat.card (GRSZMRD.goodCodes K n m k d) : ℝ) /\n    (Nat.card (GRSZMRD.allCodes K n m k) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\genfrac{[}{]}{0pt}{}{n}{d-1}_q=\\prod_{h=0}^{d-2}\\frac{q^n-q^h}{q^{d-1}-q^h}$ is the Gaussian binomial coefficient, which counts the $(d-1)$-dimensional subspaces of $K^n$.",
+      "id": "gaussian-coefficient",
+      "lean_fragment": "  ∏ h ∈ Finset.range b,\n    ((q : ℝ) ^ a - (q : ℝ) ^ h) / ((q : ℝ) ^ b - (q : ℝ) ^ h)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\left(\\prod_{j=1}^{\\infty}(1-q^{-j})\\right)^{\\genfrac{[}{]}{0pt}{}{n}{d-1}_q}.",
+      "id": "euler-product",
+      "lean_fragment": "noncomputable def GRSZMRD.eulerProduct (q : ℕ) : ℝ :=\n  ∏' j : ℕ, (1 - (q : ℝ)⁻¹ ^ (j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compute the limit by proving the following formula for every such fixed field and pair of parameters.\n\n$$\n\\lim_{m\\to\\infty}\\delta_q^{\\mathrm{rk}}\\bigl(n\\times m,m(n-d+1),d\\bigr)\n=\\left(\\prod_{j=1}^{\\infty}(1-q^{-j})\\right)^{\\genfrac{[}{]}{0pt}{}{n}{d-1}_q}.\n$$",
+      "id": "column-limit",
+      "lean_fragment": "      Tendsto\n        (fun m : ℕ => GRSZMRD.density K n m (GRSZMRD.mrdDimension n m d) d)\n        atTop\n        (𝓝 (GRSZMRD.eulerProduct (Fintype.card K) ^\n          GRSZMRD.gaussian (Fintype.card K) n (d - 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-880d3a832fde02b64031d7edd30b32e52e7d65d1",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition gives an explicit limit for all the fixed parameters in Notation 1.1. Its value is the Euler product at the reciprocal field size raised to the Gaussian count of (d−1)-dimensional subspaces of the n-dimensional space over K.",
+      "credit": "Anina Gruica, Alberto Ravagnani, John Sheekey and Ferdinando Zullo formulate the question in arXiv:2201.07193v1, Problem A. Their Theorem 1.7 credits Antrobus and Gluesing-Luerssen for n = d = 2. The general formula specializes the pinned theorem of TrureTuring contributors.",
+      "motivation": "Problem A asks for the asymptotic proportion of maximum rank distance codes. The column limit describes how often a uniformly chosen subspace of Singleton dimension is an MRD code when the field, row count and distance stay fixed.",
+      "statement": "For each $m\\ge n$, put $k=m(n-d+1)$. Among the $k$-dimensional $K$-linear subspaces of $K^{n\\times m}$, let $\\delta_q^{\\mathrm{rk}}(n\\times m,k,d)$ be the proportion of subspaces $C$ for which every nonzero matrix in $C$ has rank at least $d$. At this dimension, these are the maximum rank distance (MRD) codes of minimum distance $d$.\n\nCompute the limit by proving the following formula for every such fixed field and pair of parameters.\n\n$$\n\\lim_{m\\to\\infty}\\delta_q^{\\mathrm{rk}}\\bigl(n\\times m,m(n-d+1),d\\bigr)\n=\\left(\\prod_{j=1}^{\\infty}(1-q^{-j})\\right)^{\\genfrac{[}{]}{0pt}{}{n}{d-1}_q}.\n$$\n\nHere $\\genfrac{[}{]}{0pt}{}{n}{d-1}_q=\\prod_{h=0}^{d-2}\\frac{q^n-q^h}{q^{d-1}-q^h}$ is the Gaussian binomial coefficient, which counts the $(d-1)$-dimensional subspaces of $K^n$.",
+      "title": "Fixed-field column limit for maximum rank distance code density (Gruica–Ravagnani–Sheekey–Zullo, Problem A)"
+    },
+    "zh": {
+      "contribution": "登记命题给出记号 1.1 参数范围内的显式列数极限。其值为有限域大小倒数处的欧拉乘积，指数等于K^n 中所有 d−1 维子空间的个数。",
+      "credit": "Anina Gruica、Alberto Ravagnani、John Sheekey 与 Ferdinando Zullo 在 arXiv:2201.07193v1 的问题 A 中提出该问。定理 1.7 将 n = d = 2 的结果归于 Antrobus 与 Gluesing-Luerssen。一般公式使用 TrureTuring 贡献者在固定提交中的定理。",
+      "motivation": "问题 A 寻求最大秩距离码的渐近比例。固定有限域、行数与距离后，列数极限刻画随机选取一个达到 Singleton 型维数上界的线性子空间时，它成为最大秩距离码的概率。",
+      "statement": "对每个 $m\\ge n$，令 $k=m(n-d+1)$。在 $K^{n\\times m}$ 的所有 $k$ 维 $K$ 线性子空间中，以 $\\delta_q^{\\mathrm{rk}}(n\\times m,k,d)$ 表示满足每个非零矩阵的秩都至少为 $d$ 的子空间 $C$ 所占的比例。在这个维数下，这些子空间恰为最小距离为 $d$ 的最大秩距离（MRD）码。\n\n对每个这样的固定有限域与参数组，证明下式给出密度的极限。\n\n$$\n\\lim_{m\\to\\infty}\\delta_q^{\\mathrm{rk}}\\bigl(n\\times m,m(n-d+1),d\\bigr)\n=\\left(\\prod_{j=1}^{\\infty}(1-q^{-j})\\right)^{\\genfrac{[}{]}{0pt}{}{n}{d-1}_q}.\n$$\n\n其中 $\\genfrac{[}{]}{0pt}{}{n}{d-1}_q=\\prod_{h=0}^{d-2}\\frac{q^n-q^h}{q^{d-1}-q^h}$ 是高斯二项式系数，等于 $K^n$ 中 $(d-1)$ 维线性子空间的个数。",
+      "title": "Gruica、Ravagnani、Sheekey 与 Zullo 的问题 A（固定有限域上最大秩距离码密度的列数极限）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215256-C6D5-GRSZMRDDensityFixedFieldColumnLimit",
+  "review_scope": {
+    "boundary_cases": "The source range includes d = 2 and d = n, with respective dimensions m(n−1) and m. For m ≥ n ≥ 2, the target k is between 1 and mn−1. Values with m < n are outside the source range and form a finite initial segment of atTop.",
+    "correspondence": {
+      "conclusion": "The real density converges to the Euler function at 1/q raised to the number of (d−1)-dimensional subspaces of K^n. Lean expresses the same equality of the limit to the explicit value using Tendsto and a neighborhood filter.",
+      "correspondence": "The finite matrix types and submodule counts represent the rank-metric density directly. The target product starts at mathematical index one by using j+1 over naturals, and Finset.range (d−1) ends at d−2 in the exponent.",
+      "definitions": "Definitions 1.2 and 1.4 and Theorem 1.3 identify the code and its MRD dimension. Notation 1.5 supplies the proportion, equation (1.1) supplies the Gaussian product, and Notation 1.10 supplies the Euler function at 1/q.",
+      "hypotheses": "Notation 1.1 imposes m ≥ n ≥ 2 and 2 ≤ d ≤ n over a field of prime-power order q. The fixed field K and its cardinality implement the field parameter, and m ≥ n holds eventually for the natural column sequence.",
+      "reviewer": "site-review-0ZfCZmScGRbw1g-2MX1TJj8n51a4y1d2Hu9Rdl20wDw",
+      "scope": "The registered scope is the fixed-field MRD column limit in Problem A, also identified in the archive as part of published Problem 2.6. The general-dimension, large-field and moving-row questions have their own source coordinates.",
+      "source_statement": "In arXiv:2201.07193v1, Problem A and the following paragraph on page 4 ask for the exact MRD density limit with q, n and d fixed and m tending to infinity. The frozen manuscript states the explicit value that answers this question."
+    },
+    "dependencies": "Target.lean imports Mathlib for fields, matrix rank, submodule dimensions, cardinalities, real products and filter limits. The target defines its own density and products. The proof submission separately imports the pinned TrureTuring result.",
+    "domains": "The fixed parameters are a finite field K and natural numbers n and d, with q its finite cardinality. Code dimensions and matrix rank are over K. Only the natural column count m varies, with the paper using the cofinal range m ≥ n.",
+    "nonvacuity": "The two-element field with n = d = 2 is admissible. For each m ≥ n, coordinate subspaces of dimension k exist in the ambient space of dimension mn, so the density denominator is positive. A finite field has q ≥ 2, which also makes every Gaussian denominator factor with h < d−1 nonzero.",
+    "preparer": "site-publication-880d3a832fde02b64031d7edd30b32e52e7d65d1",
+    "reviewer": "site-review-0ZfCZmScGRbw1g-2MX1TJj8n51a4y1d2Hu9Rdl20wDw",
+    "source_sha256": "e111cad490288d9f2c635b05f8da00616d48c08daebaf92e40398cb591f3cdef",
+    "target_digest": "a7186852d46ac6df01c1c3f4abd2e3141eae28b350877151332a021631f73f50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anina Gruica",
+      "Alberto Ravagnani",
+      "John Sheekey",
+      "Ferdinando Zullo"
+    ],
+    "locator": "§1.1, p. 4, Problem A, the clause for m → ∞ and the following paragraph beginning “In the past few years, Problem A was mainly studied”. Published as Problem 2.6, p. 1082.",
+    "path": "README.md",
+    "prior_credit": "The four authors formulate the fixed-field column-limit problem in the 2022 preprint. Theorem 1.7 credits Antrobus and Gluesing-Luerssen with the n = d = 2 case. TrureTuring contributors prove the general fixed-field formula in D5.S3.Combinatorics.SubspaceCodes.MRDDensityColumnLimit.result, specialized here to the range of Notation 1.1.",
+    "revision": "880d3a832fde02b64031d7edd30b32e52e7d65d1",
+    "sha256": "e111cad490288d9f2c635b05f8da00616d48c08daebaf92e40398cb591f3cdef"
+  },
+  "source_digest": "e111cad490288d9f2c635b05f8da00616d48c08daebaf92e40398cb591f3cdef",
+  "sources": {
+    "README.md": {
+      "sha256": "e111cad490288d9f2c635b05f8da00616d48c08daebaf92e40398cb591f3cdef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- The Gaussian binomial coefficient as a real-valued finite product. -/\nnoncomputable def GRSZMRD.gaussian (q a b : ℕ) : ℝ :=\n  ∏ h ∈ Finset.range b,\n    ((q : ℝ) ^ a - (q : ℝ) ^ h) / ((q : ℝ) ^ b - (q : ℝ) ^ h)\n\n/-- The Euler product at the reciprocal of the field size. -/\nnoncomputable def GRSZMRD.eulerProduct (q : ℕ) : ℝ :=\n  ∏' j : ℕ, (1 - (q : ℝ)⁻¹ ^ (j + 1))\n\ndef GRSZMRD.minDistanceAtLeast (K : Type*) [Field K] [Fintype K]\n    (n m d : ℕ) (C : Submodule K (Matrix (Fin n) (Fin m) K)) : Prop :=\n  ∀ M : Matrix (Fin n) (Fin m) K, M ∈ C → M ≠ 0 → Matrix.rank M ≥ d\n\nnoncomputable def GRSZMRD.goodCodes (K : Type*) [Field K] [Fintype K]\n    (n m k d : ℕ) : Type _ :=\n  {C : Submodule K (Matrix (Fin n) (Fin m) K) //\n    Module.finrank K C = k ∧ GRSZMRD.minDistanceAtLeast K n m d C}\n\nnoncomputable def GRSZMRD.allCodes (K : Type*) [Field K] [Fintype K]\n    (n m k : ℕ) : Type _ :=\n  {C : Submodule K (Matrix (Fin n) (Fin m) K) // Module.finrank K C = k}\n\n/-- The fraction of k-dimensional codes with minimum rank distance at least d. -/\nnoncomputable def GRSZMRD.density (K : Type*) [Field K] [Fintype K]\n    (n m k d : ℕ) : ℝ :=\n  (Nat.card (GRSZMRD.goodCodes K n m k d) : ℝ) /\n    (Nat.card (GRSZMRD.allCodes K n m k) : ℝ)\n\ndef GRSZMRD.mrdDimension (n m d : ℕ) : ℕ :=\n  m * (n - d + 1)\n\n/-- Problem A, with a fixed finite field and fixed row count and distance. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type*) [Field K] [Fintype K] (n d : ℕ),\n    2 ≤ n → 2 ≤ d → d ≤ n →\n      Tendsto\n        (fun m : ℕ => GRSZMRD.density K n m (GRSZMRD.mrdDimension n m d) d)\n        atTop\n        (𝓝 (GRSZMRD.eulerProduct (Fintype.card K) ^\n          GRSZMRD.gaussian (Fintype.card K) n (d - 1)))\n",
+    "state": "preparing",
+    "target_digest": "a7186852d46ac6df01c1c3f4abd2e3141eae28b350877151332a021631f73f50"
+  },
+  "target_id": "proposition"
+}
